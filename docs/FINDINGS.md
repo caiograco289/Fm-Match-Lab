@@ -50,7 +50,7 @@ complexity.
 - **The curve flattens from about the middle of the scale.** Holding all eight areas at 50 already gives the full
   gain; 90 and 100 play identical matches.
 - **No single area matters much on its own.** The effect is spread over all eight areas, so a tactic has to be
-  learned as a whole. Untrained pressing intensity hurt most for this pressing side.
+  learned as a whole. Untrained pressing trap hurt most for this pressing side.
 - **Player tactical ability** is the median of Anticipation, Decisions, Composure, Concentration and Versatility.
   It counts, but less per point.
 - **Tactic complexity showed no clear effect** when changed during the match. Probably the game applies it before
@@ -58,8 +58,11 @@ complexity.
 
 ## Familiarity areas ([Study 24](studies/24-familiarity-areas.md))
 
-- **Chance creation and pressing intensity matter most, in both Gegenpress and Control Possession:** each costs about
-  0.07-0.08 xPts per game (about 3 points a season) when it falls from 50 to 20 (t 6-7); out-of-possession shape
+Names corrected on 7 December 2026: earlier versions named the areas one place off within each group of four (the
+former "chance creation" is In Possession Shape, "pressing intensity" is Pressing Trap). The measurements are unchanged.
+
+- **In-possession shape and pressing trap matter most, in both Gegenpress and Control Possession:** each costs about
+  0.07-0.08 xPts per game (about 3 points a season) when it falls from 50 to 20 (t 6-7); line of engagement
   about a third of that; the other five areas show little.
 - **Raising an area above 50 gains nothing measurable** in either style: familiarity is a floor to keep.
 - **The engine explains the order:** each area strengthens two attributes during play, and these two are the ones tied

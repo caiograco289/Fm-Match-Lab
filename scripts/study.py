@@ -59,8 +59,8 @@ os.environ.setdefault('FM27_DESKTOP_DATA', tempfile.mkdtemp(prefix='fm27-study-'
 RECORD_FIELDS = {'ability': 0x00, 'team-complexity': 0x19, 'role-complexity': 0x1a, 'complexity-3': 0x1b, 'capability': 0x1c,
                  'suitability': 0x1d, 'overall': 0x1e, 'buy-in': 0x1f, 'next-match': 0x20}   # effectiveness record bytes
 AREAS = [o + k for o in range(1, 25, 3) for k in (0, 1, 2)]   # the 24 area bytes of the effectiveness record
-AREA_NAMES = ['in-possession-shape', 'passing-style', 'build-up', 'chance-creation', 'out-of-possession-shape',
-              'line-of-engagement', 'pressing-intensity', 'pressing-trap']   # the record's eight triples, in order
+AREA_NAMES = ['passing-style', 'build-up', 'chance-creation', 'in-possession-shape', 'line-of-engagement',
+              'pressing-intensity', 'pressing-trap', 'out-of-possession-shape']   # the record's eight triples, in order
 MEASURES = ('pts', 'xGD', 'xGF', 'xGA', 'GF', 'GA', 'shots', 'shotsA')
 _app = None
 

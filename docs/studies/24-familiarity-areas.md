@@ -4,12 +4,18 @@
 random level). FM27 splits tactical familiarity into eight areas, and training can focus on some of them. Which areas
 matter? Does the answer depend on the style?
 
+> **Correction (7 December 2026).** Earlier versions of this page named the eight areas one place off within each
+> group of four: what it called chance creation is In Possession Shape, pressing intensity is Pressing Trap,
+> out-of-possession shape is Line of Engagement, build-up is Chance Creation (and so on). The game's training
+> sessions, its Tactical Effectiveness panel and the two areas the engine fills from formation familiarity all give
+> the corrected order. The measurements are unchanged; only the names moved, and they are corrected throughout.
+
 **In short (Study 24b, the precise run):**
-- **Two areas matter most, in both styles: chance creation and pressing intensity.** Letting either fall from 50 to
+- **Two areas matter most, in both styles: in-possession shape and pressing trap.** Letting either fall from 50 to
   20 costs about 0.07-0.08 expected points per game (t −5.6 to −7.2), about 3 points a season, at both ends: fewer
   chances created and more conceded.
-- **Out-of-possession shape comes third** (−0.02 to −0.03 per game, t −2.0 to −2.6); passing style and build-up are
-  smaller still. Line of engagement, pressing trap and in-possession shape show nothing.
+- **Line of engagement comes third** (−0.02 to −0.03 per game, t −2.0 to −2.6); build-up and chance creation are
+  smaller still. Pressing intensity, out-of-possession shape and passing style show nothing.
 - **Raising an area above 50 gains nothing measurable** in either style (all sixteen |t| < 2; "all equal" p 0.45-0.54).
   Familiarity is a floor to keep, not a ceiling to push.
 - **The styles agree** (p 0.27 for the eight swings, p 0.98 for the losses). Study 24's "Control Possession shows no
@@ -53,14 +59,14 @@ limit.
 
 | Area | Attributes it strengthens |
 |---|---|
-| In-possession shape | First Touch, and the team's cohesion |
-| Passing style | Decisions, Composure |
-| Build-up | Technique, Vision |
-| Chance creation | Anticipation, Off the Ball |
-| Out-of-possession shape | Concentration, Marking |
-| Line of engagement | Work Rate, Aggression |
-| Pressing intensity | Anticipation, Tackling |
-| Pressing trap | Decisions, Positioning |
+| Passing style | First Touch, and the team's cohesion |
+| Build-up | Decisions, Composure |
+| Chance creation | Technique, Vision |
+| In-possession shape | Anticipation, Off the Ball |
+| Line of engagement | Concentration, Marking |
+| Pressing intensity | Work Rate, Aggression |
+| Pressing trap | Anticipation, Tackling |
+| Out-of-possession shape | Decisions, Positioning |
 
 Familiarity never touches the physical attributes (Pace, Acceleration, Jumping Reach, Stamina).
 
@@ -81,22 +87,22 @@ Expected points per game; t in brackets.
 
 | Area | Gegenpress: lower to 20 | raise to 80 | Control Possession: lower to 20 | raise to 80 |
 |---|---|---|---|---|
-| Chance creation | **−0.079 (−6.9)** | +0.021 (+1.9) | **−0.082 (−7.2)** | +0.011 (+1.0) |
-| Pressing intensity | **−0.081 (−6.9)** | +0.019 (+1.7) | **−0.066 (−5.6)** | +0.005 (+0.4) |
-| Out-of-possession shape | −0.024 (−2.0) | +0.001 (+0.1) | −0.029 (−2.6) | +0.017 (+1.5) |
-| Passing style | −0.023 (−2.0) | −0.002 (−0.1) | −0.022 (−1.9) | +0.004 (+0.4) |
-| Build-up | −0.019 (−1.6) | +0.005 (+0.5) | −0.012 (−1.1) | −0.012 (−1.0) |
-| In-possession shape | −0.015 (−1.3) | −0.010 (−0.9) | −0.008 (−0.7) | −0.017 (−1.5) |
-| Pressing trap | −0.004 (−0.3) | +0.005 (+0.5) | +0.006 (+0.6) | −0.003 (−0.2) |
-| Line of engagement | +0.002 (+0.2) | +0.005 (+0.4) | +0.009 (+0.8) | +0.004 (+0.3) |
+| In-possession shape | **−0.079 (−6.9)** | +0.021 (+1.9) | **−0.082 (−7.2)** | +0.011 (+1.0) |
+| Pressing trap | **−0.081 (−6.9)** | +0.019 (+1.7) | **−0.066 (−5.6)** | +0.005 (+0.4) |
+| Line of engagement | −0.024 (−2.0) | +0.001 (+0.1) | −0.029 (−2.6) | +0.017 (+1.5) |
+| Build-up | −0.023 (−2.0) | −0.002 (−0.1) | −0.022 (−1.9) | +0.004 (+0.4) |
+| Chance creation | −0.019 (−1.6) | +0.005 (+0.5) | −0.012 (−1.1) | −0.012 (−1.0) |
+| Passing style | −0.015 (−1.3) | −0.010 (−0.9) | −0.008 (−0.7) | −0.017 (−1.5) |
+| Out-of-possession shape | −0.004 (−0.3) | +0.005 (+0.5) | +0.006 (+0.6) | −0.003 (−0.2) |
+| Pressing intensity | +0.002 (+0.2) | +0.005 (+0.4) | +0.009 (+0.8) | +0.004 (+0.3) |
 
 - **Losses differ between areas** (chi-square 54-58 on 7 degrees of freedom, p < 0.0001 in both styles); **gains don't**
   (p 0.45-0.54, all near zero).
-- **Both ends of the pitch:** between 20 and 80, chance creation and pressing intensity each move xG for by +0.06 to
+- **Both ends of the pitch:** between 20 and 80, in-possession shape and pressing trap each move xG for by +0.06 to
   +0.09 and xG against by −0.06 to −0.10 per game (t 4-8).
 - **The styles agree:** the eight losses are the same within noise (chi-square 2.0 on 8, p 0.98); the swings too
   (p 0.27).
-- **Study 24 holds up for Gegenpress** (the same two leaders; out-of-possession shape smaller than its one-at-a-time
+- **Study 24 holds up for Gegenpress** (the same two leaders; line of engagement smaller than its one-at-a-time
   −0.08), and **is corrected for Control Possession**, where the same two areas matter as much.
 
 ## Study 24: one area at a time (the first run)
@@ -108,34 +114,34 @@ area at 80 minus the same area at 20, on the same matches.
 
 | Area | At 80 | At 20 | Swing | xG for at 20 | xG against at 20 |
 |---|---|---|---|---|---|
-| Chance creation | +0.01 (+0.2) | **−0.10 (−2.8)** | **+0.11 (+2.9)** | −0.10 | +0.06 |
-| Pressing intensity | +0.02 (+0.6) | **−0.09 (−2.3)** | **+0.11 (+2.7)** | −0.10 | +0.05 |
-| Out-of-possession shape | +0.00 (+0.1) | **−0.08 (−2.2)** | **+0.09 (+2.3)** | −0.09 | +0.06 |
-| In-possession shape | +0.00 (+0.0) | −0.03 (−0.8) | +0.03 (+0.8) | −0.09 | −0.03 |
-| Build-up | −0.04 (−1.2) | −0.05 (−1.3) | +0.01 (+0.3) | −0.09 | −0.00 |
-| Passing style | −0.01 (−0.2) | −0.02 (−0.5) | +0.01 (+0.2) | −0.05 | −0.02 |
-| Pressing trap | +0.01 (+0.4) | +0.01 (+0.3) | +0.00 (+0.1) | −0.03 | −0.04 |
-| Line of engagement | −0.05 (−1.3) | +0.01 (+0.4) | −0.06 (−1.6) | −0.02 | −0.05 |
+| In-possession shape | +0.01 (+0.2) | **−0.10 (−2.8)** | **+0.11 (+2.9)** | −0.10 | +0.06 |
+| Pressing trap | +0.02 (+0.6) | **−0.09 (−2.3)** | **+0.11 (+2.7)** | −0.10 | +0.05 |
+| Line of engagement | +0.00 (+0.1) | **−0.08 (−2.2)** | **+0.09 (+2.3)** | −0.09 | +0.06 |
+| Passing style | +0.00 (+0.0) | −0.03 (−0.8) | +0.03 (+0.8) | −0.09 | −0.03 |
+| Chance creation | −0.04 (−1.2) | −0.05 (−1.3) | +0.01 (+0.3) | −0.09 | −0.00 |
+| Build-up | −0.01 (−0.2) | −0.02 (−0.5) | +0.01 (+0.2) | −0.05 | −0.02 |
+| Out-of-possession shape | +0.01 (+0.4) | +0.01 (+0.3) | +0.00 (+0.1) | −0.03 | −0.04 |
+| Pressing intensity | −0.05 (−1.3) | +0.01 (+0.4) | −0.06 (−1.6) | −0.02 | −0.05 |
 
 Baseline: 1.62 xPts, 1.59 xG for and 1.22 against per game. The areas differ beyond chance: chi-square 17.2 on 7
 degrees of freedom (p 0.016) in xPts, 18.3 (p 0.011) in xG difference.
 
 - **The three leaders cost at both ends when neglected:** about 0.10 xG fewer chances created and 0.05-0.06 more
-  conceded. Pressing intensity's swing in xG difference is +0.20 (t 3.0).
-- **Line of engagement goes the other way** (higher is slightly worse; t −1.6, not significant).
+  conceded. Pressing trap's swing in xG difference is +0.20 (t 3.0).
+- **Pressing intensity goes the other way** (higher is slightly worse; t −1.6, not significant).
 
 ### Control Possession
 
 | Area | At 80 | At 20 | Swing |
 |---|---|---|---|
-| Chance creation | −0.01 (−0.1) | −0.06 (−1.6) | +0.05 (+1.4) |
-| Passing style | +0.03 (+0.7) | −0.03 (−0.7) | +0.05 (+1.3) |
-| Build-up | −0.02 (−0.5) | −0.06 (−1.5) | +0.04 (+1.0) |
-| Line of engagement | +0.02 (+0.4) | −0.02 (−0.5) | +0.04 (+1.0) |
-| Pressing intensity | −0.02 (−0.5) | −0.05 (−1.2) | +0.03 (+0.7) |
-| In-possession shape | +0.01 (+0.2) | −0.01 (−0.1) | +0.01 (+0.4) |
-| Out-of-possession shape | +0.00 (+0.1) | −0.01 (−0.2) | +0.01 (+0.3) |
-| Pressing trap | +0.00 (+0.1) | −0.00 (−0.0) | +0.00 (+0.1) |
+| In-possession shape | −0.01 (−0.1) | −0.06 (−1.6) | +0.05 (+1.4) |
+| Build-up | +0.03 (+0.7) | −0.03 (−0.7) | +0.05 (+1.3) |
+| Chance creation | −0.02 (−0.5) | −0.06 (−1.5) | +0.04 (+1.0) |
+| Pressing intensity | +0.02 (+0.4) | −0.02 (−0.5) | +0.04 (+1.0) |
+| Pressing trap | −0.02 (−0.5) | −0.05 (−1.2) | +0.03 (+0.7) |
+| Passing style | +0.01 (+0.2) | −0.01 (−0.1) | +0.01 (+0.4) |
+| Line of engagement | +0.00 (+0.1) | −0.01 (−0.2) | +0.01 (+0.3) |
+| Out-of-possession shape | +0.00 (+0.1) | −0.00 (−0.0) | +0.00 (+0.1) |
 
 Baseline: 1.54 xPts, 1.47 xG for and 1.25 against. The areas don't differ (chi-square 1.6 on 7, p 0.98); the average
 swing is +0.03 xPts.
@@ -145,9 +151,9 @@ swing is +0.03 xPts.
 - **Not detectably:** the eight swings differ between the styles by chi-square 9.2 on 8 degrees of freedom (p 0.32)
   in xPts and 10.0 (p 0.27) in xG difference; the rank correlation of the two orders is 0.21.
 - **But the pattern is different in kind:** Gegenpress has three areas that matter and five that don't; Control
-  Possession has eight small, similar effects. The largest single difference is Out-of-possession shape (Gegenpress
-  −0.08 at 20, Control Possession −0.01; z −1.4) and Line of engagement in the swing (z −1.8).
-- **Chance creation is first in both orders.**
+  Possession has eight small, similar effects. The largest single difference is Line of engagement (Gegenpress
+  −0.08 at 20, Control Possession −0.01; z −1.4) and Pressing intensity in the swing (z −1.8).
+- **In-possession shape is first in both orders.**
 
 ## Why: what each area strengthens
 
@@ -159,14 +165,14 @@ so it is an upper bound. Measured: Study 24b, xPts per game.
 
 | Area | Attributes | Predicted: lower to 20 | raise to 80 | Gegenpress: lower | raise | Control Possession: lower | raise |
 |---|---|---|---|---|---|---|---|
-| Chance creation | Anticipation, Off the Ball | −0.099 | +0.014 | −0.079 | +0.021 | −0.082 | +0.011 |
-| Pressing intensity | Anticipation, Tackling | −0.088 | +0.012 | −0.081 | +0.019 | −0.066 | +0.005 |
-| Out-of-possession shape | Concentration, Marking | −0.050 | +0.007 | −0.024 | +0.001 | −0.029 | +0.017 |
-| Passing style | Decisions, Composure | −0.033 | +0.005 | −0.023 | −0.002 | −0.022 | +0.004 |
-| Line of engagement | Work Rate, Aggression | −0.024 | +0.014 | +0.002 | +0.005 | +0.009 | +0.004 |
-| Pressing trap | Decisions, Positioning | −0.020 | +0.003 | −0.004 | +0.005 | +0.006 | −0.003 |
-| Build-up | Technique, Vision | −0.018 | +0.003 | −0.019 | +0.005 | −0.012 | −0.012 |
-| In-possession shape | First Touch, team cohesion | −0.012 | +0.002 | −0.015 | −0.010 | −0.008 | −0.017 |
+| In-possession shape | Anticipation, Off the Ball | −0.099 | +0.014 | −0.079 | +0.021 | −0.082 | +0.011 |
+| Pressing trap | Anticipation, Tackling | −0.088 | +0.012 | −0.081 | +0.019 | −0.066 | +0.005 |
+| Line of engagement | Concentration, Marking | −0.050 | +0.007 | −0.024 | +0.001 | −0.029 | +0.017 |
+| Build-up | Decisions, Composure | −0.033 | +0.005 | −0.023 | −0.002 | −0.022 | +0.004 |
+| Pressing intensity | Work Rate, Aggression | −0.024 | +0.014 | +0.002 | +0.005 | +0.009 | +0.004 |
+| Out-of-possession shape | Decisions, Positioning | −0.020 | +0.003 | −0.004 | +0.005 | +0.006 | −0.003 |
+| Chance creation | Technique, Vision | −0.018 | +0.003 | −0.019 | +0.005 | −0.012 | −0.012 |
+| Passing style | First Touch, team cohesion | −0.012 | +0.002 | −0.015 | −0.010 | −0.008 | −0.017 |
 
 Measured margins: about ±0.022 at 95% for each cell.
 
@@ -177,15 +183,15 @@ Measured margins: about ±0.022 at 95% for each cell.
   (Control Possession).
 - **Anticipation is the reason for the order.** It's the only one of these attributes with a solid value of its own
   (Study 13b: +0.08 xPts a season per level for one player, against at most +0.05 for Concentration and +0.02 or less
-  for the others), and two areas strengthen it. Out-of-possession shape follows through Concentration.
-- **Two areas fit less well:** out-of-possession shape costs half its prediction, and line of engagement nothing.
+  for the others), and two areas strengthen it. Line of engagement follows through Concentration.
+- **Two areas fit less well:** line of engagement costs half its prediction, and pressing intensity nothing.
   Their attributes' values are small and partly come from other uses of the attribute.
 - **Study 24's first prediction ignored the limit** and gave the right order at twice the size.
 
 ## What this means
 
-- **Keep chance creation and pressing intensity up, whatever the style.** Letting either slip from a decent level to a
-  low one costs about 3 points a season each; out-of-possession shape about 1.
+- **Keep in-possession shape and pressing trap up, whatever the style.** Letting either slip from a decent level to a
+  low one costs about 3 points a season each; line of engagement about 1.
 - **Don't spend training pushing any area above a decent level:** no area pays above it.
 - **The other five areas matter little** at this resolution: an area is worth as much as the attributes it
   strengthens, and Positioning, Technique, Vision, Composure, Decisions, Marking, Tackling, Work Rate and Aggression

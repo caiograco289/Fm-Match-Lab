@@ -2,8 +2,14 @@
 
 **Status:** done (16 November, 5,760 matches).
 
+> **Correction (7 December 2026).** Earlier versions of this page named the eight areas one place off within each
+> group of four: what it called chance creation is In Possession Shape, pressing intensity is Pressing Trap,
+> out-of-possession shape is Line of Engagement, build-up is Chance Creation (and so on). The game's training
+> sessions, its Tactical Effectiveness panel and the two areas the engine fills from formation familiarity all give
+> the corrected order. The measurements are unchanged; only the names moved, and they are corrected throughout.
+
 **Question.** Training can't push every tactical area to the top. Is it better to max out the two areas that matter
-most (chance creation and pressing intensity) and let the rest fall, or to keep those two a little lower and the rest
+most (in-possession shape and pressing trap) and let the rest fall, or to keep those two a little lower and the rest
 higher? And how do both compare with an even split?
 
 **In short:**
@@ -21,14 +27,14 @@ player.
 
 | Area | A | B | C |
 |---|---|---|---|
-| Chance creation | 100 | 85 | 42 |
-| Pressing intensity | 100 | 87 | 42 |
-| Out-of-possession shape | 28 | 42 | 42 |
-| Passing style | 28 | 42 | 42 |
+| In-possession shape | 100 | 85 | 42 |
+| Pressing trap | 100 | 87 | 42 |
+| Line of engagement | 28 | 42 | 42 |
 | Build-up | 28 | 42 | 42 |
-| In-possession shape | 28 | 42 | 42 |
-| Pressing trap | 0 | 0 | 42 |
-| Line of engagement | 0 | 0 | 42 |
+| Chance creation | 28 | 42 | 42 |
+| Passing style | 28 | 42 | 42 |
+| Out-of-possession shape | 0 | 0 | 42 |
+| Pressing intensity | 0 | 0 | 42 |
 
 ## Design
 
@@ -76,10 +82,10 @@ not a finding.
 
 - **Don't max two areas and neglect the rest.** Above about 85 the two leading areas gain little; below about 40 the
   other areas start to cost.
-- **But don't spread evenly either.** Chance creation and pressing intensity are worth far more than the other areas
+- **But don't spread evenly either.** In-possession shape and pressing trap are worth far more than the other areas
   (Study 25), so an even split leaves points on the table.
-- **A good target:** chance creation and pressing intensity at 85 or above, out-of-possession shape and the build-up
-  areas at least in the 40s.
+- **A good target:** in-possession shape and pressing trap at 85 or above, line of engagement, passing style, build-up and
+  chance creation at least in the 40s.
 
 ## Caveats
 

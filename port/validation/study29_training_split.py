@@ -5,8 +5,8 @@
   python port/validation/study29_training_split.py run OUT [--workers 7]
   python port/validation/study29_training_split.py report OUT         # OUT/report.md
 
-Scenario A trains Chance creation and Pressing intensity to 100 and four areas to 28; scenario B trains those two to
-85 and the four to 42 (Pressing trap and Line of engagement 0 in both). "Training" is each area's training byte; an
+Scenario A trains In-possession shape and Pressing trap to 100 and four areas to 28; scenario B trains those two to
+85 and the four to 42 (Out-of-possession shape and Pressing intensity 0 in both). "Training" is each area's training byte; an
 area's value also depends on the player's tactical ability, the area's match exposure and the tactic's complexity,
 and the engine reads the value in steps, so whether a split pays depends on that base. Three contexts
 cover the realistic range (CONTEXTS); the players keep their own tactical ability.
@@ -23,11 +23,11 @@ ROOT = Path(__file__).resolve().parents[2]
 for p in ('port/validation', 'port/map', 'src'): sys.path.insert(0, str(ROOT / p))
 from study24_areas import AREAS
 
-SCENARIOS = {
-    'A': {'Chance creation': 100, 'Pressing intensity': 100, 'Out-of-possession shape': 28, 'Passing style': 28,
-          'Build-up': 28, 'In-possession shape': 28, 'Pressing trap': 0, 'Line of engagement': 0},
-    'B': {'Chance creation': 85, 'Pressing intensity': 87, 'Out-of-possession shape': 42, 'Passing style': 42,
-          'Build-up': 42, 'In-possession shape': 42, 'Pressing trap': 0, 'Line of engagement': 0},
+SCENARIOS = {   # by slot, under the areas' real names (study24_areas: the same slots as when the study was run)
+    'A': {'In-possession shape': 100, 'Pressing trap': 100, 'Line of engagement': 28, 'Build-up': 28,
+          'Chance creation': 28, 'Passing style': 28, 'Out-of-possession shape': 0, 'Pressing intensity': 0},
+    'B': {'In-possession shape': 85, 'Pressing trap': 87, 'Line of engagement': 42, 'Build-up': 42,
+          'Chance creation': 42, 'Passing style': 42, 'Out-of-possession shape': 0, 'Pressing intensity': 0},
     'C': {a: 42 for a in AREAS},
     'O': {a: 41 for a in AREAS}}
 CONTEXTS = {   # name: (match exposure byte, tactic complexity)
@@ -169,7 +169,7 @@ def report(a):
     if not any(json.loads(l)['cond'].split('|')[1] in ('A', 'B') for l in open(Path(a.out) / 'results.jsonl')): return h2h_report(a)
     out = Path(a.out); res = load(out); L = ['# Study 29: two ways to split familiarity training', '',
         'B minus A, per game (t in brackets). Season = ×38.', '',
-        'A: Chance creation and Pressing intensity 100, four areas 28. B: those two 85, the four 42. Pressing trap and Line of engagement 0 in both.', '']
+        'A: In-possession shape and Pressing trap 100, four areas 28. B: those two 85, the four 42. Out-of-possession shape and Pressing intensity 0 in both.', '']
     summary = {}
     for scope in list(CONTEXTS) + ['all']:
         ctxs = list(CONTEXTS) if scope == 'all' else [scope]

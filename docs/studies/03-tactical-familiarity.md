@@ -3,6 +3,13 @@
 **Status:** done. Step 0 found what familiarity is inside the engine; step 1 measured how much each part matters
 (10 November, 6,900 matches).
 
+> **Correction (7 December 2026).** Earlier versions of this page named the eight areas one place off within each
+> group of four: what it called chance creation is In Possession Shape, pressing intensity is Pressing Trap,
+> out-of-possession shape is Line of Engagement, build-up is Chance Creation (and so on). The game's training
+> sessions, its Tactical Effectiveness panel and the two areas the engine fills from formation familiarity all give
+> the corrected order. The measurements are unchanged; only the names moved, and they are corrected throughout. The
+> check in step 0 compared the order of players within each pie, which cannot tell a shift between areas apart.
+
 ## Step 0: what "familiarity" is in FM27
 
 FM27 no longer shows a familiarity bar per tactical area. It shows **Tactical Effectiveness** (Training > Tactical
@@ -18,7 +25,7 @@ compares the order of players with the record.
 
 | Panel item | Record bytes | Agreement with the pies |
 |---|---|---|
-| Tactical Areas (8: In Possession Shape, Passing Style, Build Up, Chance Creation, Out Of Possession Shape, Line Of Engagement, Pressing Intensity, Pressing Trap) | the 8 triples at +0x01 to +0x18, one per area, in that order | the pie follows the player's average engine value over the action categories: 21 of 22 player-matches in order (one at a bucket edge) |
+| Tactical Areas (8: Passing Style, Build Up, Chance Creation, In Possession Shape, Line Of Engagement, Pressing Intensity, Pressing Trap, Out Of Possession Shape) | the 8 triples at +0x01 to +0x18, one per area, in that order | the pie follows the player's average engine value over the action categories: 21 of 22 player-matches in order (one at a bucket edge) |
 | Tactical Comprehension: Player Tactical Ability and Tactical Complexity | byte +0x00 (player tactical ability); +0x19 (team complexity: the team 78, Chelsea 4); +0x1a (per-role complexity) | ¼·(100 − complexity score) + ¼·tactical ability, the engine's own player-level term, splits the pies exactly at 25: 22 of 22 |
 | Player Tactical Ability (inside Comprehension) | +0x00 = (median of Anticipation, Decisions, Composure, Concentration and Versatility on the 1–20 scale − 1) × 100/19 | exact for all 44 players of both teams in both matches |
 | Player Ability: Capability and Role Suitability | +0x1c and +0x1d | follows capability × suitability |
@@ -32,7 +39,7 @@ Two more findings:
   The record fits that:
   - Byte 2 of each triple rose by about 2 for every starter in every area after the Chelsea match, and stopped at
     100 where it was already 99. That is **match exposure**.
-  - Byte 1 (copied in byte 0) moved only in some areas: it fell for most players in Chance Creation and Pressing
+  - Byte 1 (copied in byte 0) moved only in some areas: it fell for most players in In Possession Shape and Pressing
     Trap. That is the **training contribution**, which presumably fades for areas that are not trained.
   - The engine weights training twice as much as exposure (0.6 against 0.3 in this record mode). Tactical ability
     and simplicity each count 0.25.
@@ -167,8 +174,8 @@ in-game date; the last two were 13 and 16 October), gives a view of how the two 
 | 6th (Chelsea, 13 Oct) | 43 43 44 39 34 46 45 50 | 66 73 74 60 68 67 80 59 |
 | 7th (Man City, 16 Oct) | 43 43 43 36 33 45 45 47 | 68 75 76 62 70 69 82 61 |
 
-(Areas in order: in-possession shape, passing style, build-up, chance creation, out-of-possession shape, line of
-engagement, pressing intensity, pressing trap. Team averages, rounded.)
+(Areas in order: passing style, build-up, chance creation, in-possession shape, line of engagement, line of
+engagement, pressing trap, out-of-possession shape. Team averages, rounded.)
 
 - **Match exposure climbs steadily**, about 2 per match in every area, towards the cap of 100.
 - **The training part fades.** Over these seven matches it fell in every area, by 4 to 15 points. The club's
@@ -214,21 +221,21 @@ whole area (training, exposure and the third byte) at one level: all eight areas
 
 | Area | At 0 | At 100 |
 |---|---|---|
-| In-possession shape | +0.07 | +0.04 |
-| Passing style | −0.13 | +0.18 (2.1) |
-| Build-up | −0.09 | +0.11 |
-| Chance creation | −0.12 | +0.19 (2.2) |
-| Out-of-possession shape | −0.09 | +0.17 (2.0) |
-| Line of engagement | +0.18 (2.2) | −0.08 |
-| Pressing intensity | **−0.32 (−3.7)** | +0.04 |
-| Pressing trap | −0.04 | +0.11 |
+| Passing style | +0.07 | +0.04 |
+| Build-up | −0.13 | +0.18 (2.1) |
+| Chance creation | −0.09 | +0.11 |
+| In-possession shape | −0.12 | +0.19 (2.2) |
+| Line of engagement | −0.09 | +0.17 (2.0) |
+| Pressing intensity | +0.18 (2.2) | −0.08 |
+| Pressing trap | **−0.32 (−3.7)** | +0.04 |
+| Out-of-possession shape | −0.04 | +0.11 |
 
 - **No single area does much on its own.** Raising one area to 100 never gives a clear gain (best t 2.2 among 16
   tests, about what chance produces). This agrees with the other engine tester's finding that raising one area
   alone does almost nothing.
 - **The effect is spread across the areas.** The eight drops to 0 add up to about −0.55 xG difference, close to the
   −0.47 for all areas at once, so the areas act roughly additively, each contributing a little.
-- **Pressing intensity is the one area that clearly hurts when untrained** (−0.32 xG difference, mostly fewer
+- **Pressing trap is the one area that clearly hurts when untrained** (−0.32 xG difference, mostly fewer
   chances created), probably because this team presses a lot. Which area matters most will depend on the tactic.
 
 In practice: train the tactic as a whole until it is well understood (the plateau starts around the middle of the

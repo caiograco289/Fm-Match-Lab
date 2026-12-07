@@ -16,13 +16,26 @@ sys.path.insert(0, str(ROOT / 'port/validation')); sys.path.insert(0, str(ROOT /
 import neutral_study as ns
 from random_study import chi2_sf
 
-AREAS = ['In-possession shape', 'Passing style', 'Build-up', 'Chance creation', 'Out-of-possession shape',
-         'Line of engagement', 'Pressing intensity', 'Pressing trap']
-BOOSTED = {   # the two attributes each area strengthens during play (Study 24 page)
-    'In-possession shape': ['First Touch', 'team cohesion'], 'Passing style': ['Decisions', 'Composure'],
-    'Build-up': ['Technique', 'Vision'], 'Chance creation': ['Anticipation', 'Off The Ball'],
-    'Out-of-possession shape': ['Concentration', 'Marking'], 'Line of engagement': ['Work Rate', 'Aggression'],
-    'Pressing intensity': ['Anticipation', 'Tackling'], 'Pressing trap': ['Decisions', 'Positioning']}
+AREAS = ['Passing style', 'Build-up', 'Chance creation', 'In-possession shape', 'Line of engagement',
+         'Pressing intensity', 'Pressing trap', 'Out-of-possession shape']   # the record's eight triples, in order
+# The game's session-name table and its training and exposure code put the areas in this order (checked 7 December 2026:
+# the two formation-fed areas land in slots 3 and 7). Studies 3-29 used FORMER, one place off within each group of four;
+# their results are stored by slot, so only the names change. Study 24's results carry FORMER names in their keys.
+FORMER = ['In-possession shape', 'Passing style', 'Build-up', 'Chance creation', 'Out-of-possession shape',
+          'Line of engagement', 'Pressing intensity', 'Pressing trap']
+BOOSTED = {   # the two attributes each slot's area strengthens during play (read from the engine by slot)
+    'Passing style': ['First Touch', 'team cohesion'], 'Build-up': ['Decisions', 'Composure'],
+    'Chance creation': ['Technique', 'Vision'], 'In-possession shape': ['Anticipation', 'Off The Ball'],
+    'Line of engagement': ['Concentration', 'Marking'], 'Pressing intensity': ['Work Rate', 'Aggression'],
+    'Pressing trap': ['Anticipation', 'Tackling'], 'Out-of-possession shape': ['Decisions', 'Positioning']}
+
+
+def relabel(cond):
+    """A Study 24 condition named with the FORMER labels ('Chance creation 80') under the slot's real name."""
+    name, _, level = cond.rpartition(' ')
+    return f'{AREAS[FORMER.index(name)]} {level}' if name in FORMER else cond
+
+
 MEASURES = ('xPts', 'xGF', 'xGA', 'xGD', 'pts')
 
 
@@ -42,6 +55,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('out'); p.add_argument('--random', help='a random-configuration study folder (Study 13b) for the attribute check')
     a = p.parse_args(); out = Path(a.out); meta = json.loads((out / 'meta.json').read_text()); data = ns.load(out)
+    if meta.get('area_labels') != 'session':   # built before the relabelling: keys carry the FORMER names
+        data = {(g, relabel(c)): v for (g, c), v in data.items()}
     styles = [g['name'] for g in meta['groups']]
     f = lambda e: f'{e[0]:+.3f} ({e[1]:+.1f})'
     L = [f"# {meta['title']}: areas", '', 'Per game against every area at 50 (paired); t in brackets. Swing = area at 80 minus the same area at 20.', '']

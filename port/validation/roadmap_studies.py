@@ -271,8 +271,8 @@ def s21b():
                  'attributes: those plus the eight general ones of Study 21. Rating: his goalkeeper position rating (natural 20).'}
 
 
-AREAS8 = ['In-possession shape', 'Passing style', 'Build-up', 'Chance creation', 'Out-of-possession shape',
-          'Line of engagement', 'Pressing intensity', 'Pressing trap']   # the effectiveness record's eight triples, in order
+AREAS8 = ['Passing style', 'Build-up', 'Chance creation', 'In-possession shape', 'Line of engagement',
+          'Pressing intensity', 'Pressing trap', 'Out-of-possession shape']   # the record's eight triples, in order (study24_areas.AREAS)
 
 
 def area(k, level):   # one tactical area (its training, exposure and third byte) at level for the tested side
@@ -281,7 +281,7 @@ def area(k, level):   # one tactical area (its training, exposure and third byte
 
 def s24():
     conds = [(f'{a} {lv}', area(k, lv)) for lv in (80, 20) for k, a in enumerate(AREAS8)]
-    return {'title': 'Study 24: which tactical familiarity areas are worth training?', 'seeds': 50, 'pilot_seeds': 2, 'familiarity': 50,
+    return {'title': 'Study 24: which tactical familiarity areas are worth training?', 'seeds': 50, 'pilot_seeds': 2, 'familiarity': 50, 'area_labels': 'session',
             'groups': [{'name': style, 'style': style, 'conds': conds} for style in ('Gegenpress', 'Control Possession')],
             'notes': 'Every area of every player on both sides held at 50; each condition raises one area of the tested side to 80 '
                      'or lowers it to 20, the other seven at 50. 400 pairs per condition.'}

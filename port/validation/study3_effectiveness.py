@@ -2,8 +2,8 @@
 
 FM27 shows familiarity as "Tactical Effectiveness" (Training > Tactical Effectiveness). Its parts sit in the 33-byte
 record per player (port/map/exec_record.py), identified against the game's panel on two matches (03 page):
-  areas  8 triples (+1..+0x18), one per tactical area (In Possession Shape, Passing Style, Build Up, Chance Creation,
-         Out Of Possession Shape, Line Of Engagement, Pressing Intensity, Pressing Trap). Byte 2 of each triple is
+  areas  8 triples (+1..+0x18), one per tactical area (Passing Style, Build Up, Chance Creation,
+         In Possession Shape, Line Of Engagement, Pressing Intensity, Pressing Trap, Out Of Possession Shape). Byte 2 of each triple is
          match exposure (rose ~2 for every starter after one match, capped at 100); byte 1 (and its copy, byte 0)
          is the training contribution for that area.
   0x19   team tactical complexity (higher = lower effectiveness); 0x1a per-role complexity

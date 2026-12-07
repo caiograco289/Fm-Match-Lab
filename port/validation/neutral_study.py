@@ -150,7 +150,8 @@ def build(a):
     (out / 'jobs_all.json').write_text(json.dumps(jobs)); (out / 'jobs.json').write_text(json.dumps(jobs))
     (out / 'build_checks.json').write_text(json.dumps(checks, indent=1))
     (out / 'meta.json').write_text(json.dumps({'name': a.name, 'title': spec['title'], 'seeds': spec['seeds'], 'pilot_seeds': spec.get('pilot_seeds'),
-                                               'familiarity': fam, 'groups': meta_groups, 'notes': spec.get('notes', '')}, indent=1))
+                                               'familiarity': fam, 'groups': meta_groups, 'notes': spec.get('notes', ''),
+                                               **({'area_labels': spec['area_labels']} if 'area_labels' in spec else {})}, indent=1))
     bad = [c for c in checks if c['problems']]
     print(len(jobs), 'matches;', n, 'scenarios;', len(bad), 'with problems')
     for c in bad[:20]: print('  PROBLEM', c)
