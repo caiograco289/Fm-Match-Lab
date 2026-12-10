@@ -5,7 +5,7 @@ install and drives the original match engine headlessly. Technical details, evid
 
 ## Requirements
 
-- macOS on Apple Silicon or Intel. On build 27.0.1 (2503222) the host is built natively for Apple Silicon (arm64,
+- macOS on Apple Silicon or Intel. On builds 27.0.1 (2503222) and 27.2.0 (2531741) the host is built natively for Apple Silicon (arm64,
   about 1.3x faster than under Rosetta, identical results); on the older builds, or with
   `scripts/build_native_mac.py --arch x86_64`, it is an x86_64 binary that runs under Rosetta 2 on Apple Silicon.
 - FM27 installed through Steam, one of the mapped builds. The host refuses any other: it checks the x86_64 slice's
@@ -18,6 +18,7 @@ install and drives the original match engine headlessly. Technical details, evid
   | 27.0.1+2503222 (12 November hotfix) | `DD0EE157-4C9C-31A7-81DD-0D1122E62FC7` | 0x1b000100 |
   | 27.1.0+2505117 (18 November update) | `864625AF-9AA9-3254-8EC5-47E9D486132A` | 0x1b010000 |
   | 27.1.1+2511875 (24 November hotfix) | `D1D81C1A-44AD-3342-B6D4-B8DDF2EA6B61` | 0x1b010001 |
+  | 27.2.0+2531741 | `523F319A-C8DA-3ECC-AD7F-BCCFAA17FE67` | 0x1b020001 |
 
   27.1.0 moved most functions and grew two records the host reads (the player record and the manager record);
   `port/map/offset_carry.py` carried the field offsets, and the host applies them for that build (x86_64 for now).
@@ -192,4 +193,3 @@ generic names. Run `.venv/bin/python -m unittest discover tests` before every co
 `scripts/public_snapshot.py` prepares a public copy in a separate repository: it copies the tracked files, commits
 them under an anonymous identity with UTC times, and runs the tests with `FM27_PUBLISH_CHECK=1` (which also checks
 every commit's author and time zone). It never pushes.
-

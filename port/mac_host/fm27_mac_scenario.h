@@ -91,7 +91,11 @@ static unsigned char* priority_list(unsigned char* manager, unsigned id) {
 // (getters 19/20 and group count 15 runtime-checked against the fixture for all 10 types; 13 = set backup, decompiled).
 // Vectors use the engine pool (alloc 0x48511b0, sized free 0x4851620, pool getter 0x48516d0), as the inlined game code.
 static unsigned char* routine_vector(unsigned char* manager, unsigned type) {
+#if FM27_MAC_BUILD == 2531741
+    static const unsigned offsets[] = {0xd08, 0xd38, 0xd98, 0xdc8, 0xd68, 0xd20, 0xd50, 0xdb0, 0xde0, 0xd80};
+#else
     static const unsigned offsets[] = {0xd00, 0xd30, 0xd90, 0xdc0, 0xd60, 0xd18, 0xd48, 0xda8, 0xdd8, 0xd78};
+#endif
     return type < 10 ? manager + mg_routines + offsets[type] : nullptr;
 }
 static unsigned char* routine(unsigned char* manager, unsigned encoded) {
@@ -113,7 +117,11 @@ static void pool_vector_append(unsigned char* vec, const void* item, size_t elem
     }
     memcpy(e, item, elem); e += elem;
 }
+#if FM27_MAC_BUILD == 2531741
+static size_t routine_size(unsigned type) { return type == 0 || type == 1 || type == 4 ? 0x148 : 0x150; }
+#else
 static size_t routine_size(unsigned type) { return type == 0 || type == 1 || type == 4 || type == 9 ? 0x148 : 0x150; }
+#endif
 
 static bool not_ported(const ScenarioEdit& e) {
     LOG("{\"event\":\"scenario_kind_not_ported\",\"platform\":\"macos\",\"kind\":%u,\"side\":%u,\"a\":%u,\"b\":%u,\"value\":%u}", e.kind, e.side, e.a, e.b, e.value);
@@ -248,7 +256,17 @@ static bool apply_scenario(unsigned char* match) {
             }
             break;
         }
-        case 46: if (edit.a > 2 || edit.value > 1) return false; manager[mg_throw_flags + edit.a] = (unsigned char)edit.value; break;
+        case 46: {
+            if (edit.a > 2 || edit.value > 1) return false;
+            manager[mg_throw_flags + edit.a] = (unsigned char)edit.value;
+#if FM27_MAC_BUILD == 2531741
+            if (auto vec = routine_vector(manager, 9)) {
+                auto begin = *(unsigned char***)vec, end = *(unsigned char***)(vec + 8);
+                for (auto it = begin; it != end; ++it) if (*it) (*it)[0x148 + edit.a] = (unsigned char)edit.value;
+            }
+#endif
+            break;
+        }
         case 13: if (edit.value > 1) return false; break;   // read in load_scenario
         case 12: if (edit.a >= 11 || edit.value >= 11) return false; manager[mg_map_live + edit.a] = (unsigned char)edit.value; break;
         case 11: if (edit.a >= 11 || edit.value >= team[t_count]) return false; break;

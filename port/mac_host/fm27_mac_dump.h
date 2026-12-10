@@ -52,7 +52,14 @@ static void dump_match_input(unsigned char* match) {
         fprintf(f, ",\"manager_input_flags\":%u", *(uint32_t*)(manager + mg_input_flags));
         std::vector<unsigned char> tactical(0x2c30, 0);
         auto put = [&](unsigned windows, const unsigned char* mac, size_t n) { memcpy(tactical.data() + windows - 0x2e0, mac, n); };
-        put(0x16f0, manager + mg_throw_flags, 3);
+        const unsigned char* throw_flags = manager + mg_throw_flags;
+#if FM27_MAC_BUILD == 2531741
+        if (auto vec = routine_vector(manager, 9)) {
+            auto begin = *(unsigned char***)vec, end = *(unsigned char***)(vec + 8);
+            if (begin && begin < end && *begin) throw_flags = *begin + 0x148;
+        }
+#endif
+        put(0x16f0, throw_flags, 3);
         put(0x16f8, manager + mg_oi, 26 * 3);
         put(0x1748, manager + mg_oi_pos_count, 4);
         unsigned positional = manager[mg_oi_pos_count];
@@ -82,7 +89,7 @@ static void dump_match_input(unsigned char* match) {
         }
         fputs("],\"taker_lists\":[],\"routine_objects\":[],\"routine_variants\":[", f);
         for (unsigned group = 0; group < 10; group++) {
-            auto vec = manager + mg_routines + 0xd00 + 24 * group;
+            auto vec = manager + mg_routines + (FM27_MAC_BUILD == 2531741 ? 0xd08 : 0xd00) + 24 * group;
             auto begin = *(unsigned char***)vec, end = *(unsigned char***)(vec + 8);
             if (end - begin > 8 || end < begin) { LOG("{\"event\":\"layout_reject\",\"field\":\"routine_vector\",\"group\":%u,\"length\":%lld}", group, (long long)(end - begin)); finish(106); }
             fprintf(f, "%s[", group ? "," : "");

@@ -6,8 +6,13 @@
 // (keys matched 20/20 per side; goals summed to the score).
 #pragma once
 enum : uintptr_t {
+#if FM27_MAC_BUILD == 2531741
+    t_statistics       = 0x6a8,
+    t_registered       = 0x746,
+#else
     t_statistics       = 0x6a0,      // 0x690
     t_registered       = 0x73e,      // 0x72e (registered match roster; team count region +0x10)
+#endif
     ctx_registry       = 0x38,       // 0x40
     ctx_totals         = 0x68,       // 0x70
     totals_records     = 0x250,      // same
@@ -20,7 +25,7 @@ enum : uintptr_t {
 // Per-player totals record: goals, then yellow and red cards. 27.1 moved both 4 bytes on (27.1.1 saved match, 7-1:
 // the goal bytes matched the registry's 8 goals for all 45 players only at +0x8f, the yellows only at +0xaa;
 // the old offsets read 26 "scorers" and 12 "red cards").
-#if !defined(__aarch64__) && (FM27_MAC_BUILD == 2505117 || FM27_MAC_BUILD == 2511875)
+#if FM27_MAC_BUILD == 2531741 || (!defined(__aarch64__) && (FM27_MAC_BUILD == 2505117 || FM27_MAC_BUILD == 2511875))
 enum : uintptr_t { tr_goals = 0x8f, tr_yellows = 0xaa };
 #else
 enum : uintptr_t { tr_goals = 0x8b, tr_yellows = 0xa6 };
