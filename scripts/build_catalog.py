@@ -85,6 +85,8 @@ def build():
     possession = lambda g: side.get(g['m_instructionID'], by_phase.get(g['m_phaseID']))
     team = []
     for g in groups:
+        if not any(bits[o['m_optionID']] for o in g['m_instructionOptionEntries']):
+            continue   # UI-only composite group (e.g. 27.2 SupportingRunsCombined, id 100) has no native bits
         team.append({'id': g['m_instructionID'], 'name': g['m_Name'], 'phase': g['m_phaseID'],
                      'possession_phase': possession(g),
                      'options': [{'id': o['m_optionID'], 'native_bit': bits[o['m_optionID']],
