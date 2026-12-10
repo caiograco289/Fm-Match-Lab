@@ -15,8 +15,10 @@
 // arm64 slice (native, no Rosetta): addresses from port/map/match_arch.py; struct offsets as on x86_64.
 #if FM27_MAC_BUILD == 2503222
 #include "fm27_mac_arm64_2503222.h"
+#elif FM27_MAC_BUILD == 2531741
+#include "fm27_mac_arm64_2531741.h"
 #else
-#error "arm64 host: only build 2503222 is mapped"
+#error "arm64 host: only builds 2503222 and 2531741 are mapped"
 #endif
 #elif FM27_MAC_BUILD == 2493426
 #define FM27_RVA(name, value) value
@@ -31,6 +33,8 @@
 #include "fm27_mac_x86_64_2505117.h"
 #elif FM27_MAC_BUILD == 2511875
 #include "fm27_mac_x86_64_2511875.h"
+#elif FM27_MAC_BUILD == 2531741
+#include "fm27_mac_x86_64_2531741.h"
 #else
 #error "unknown FM27_MAC_BUILD"
 #endif
@@ -46,7 +50,11 @@ constexpr uint32_t kFm27EngineVersion = FM27_MAC_ENGINE_VERSION;   // the word t
 // (port/map/offset_carry.py votes, e.g. 0xcd8 -> 0x1270
 // 158/161, 0x1e26 -> 0x23b6 379/379, 0x3521 -> 0x3529 11/11; $FM27_WORK_DIR/mac/27.1.0-2505117/offset_carry.json).
 // 27.1.1+2511875 keeps 27.1.0's layouts (votes 27.1.0 -> 27.1.1: every carried offset unchanged, e.g. 0xcd8 238/238).
-#if !defined(__aarch64__) && (FM27_MAC_BUILD == 2505117 || FM27_MAC_BUILD == 2511875)
+#if FM27_MAC_BUILD == 2531741
+// 27.2.0+2531741 shifted both arm64 and x86_64 identically (+0x5ac/+0x5b0 for PLAYER, -0x10/-0x18 for MANAGER).
+constexpr uintptr_t P_(uintptr_t o) { return o >= 0x1150 ? o + 0x5ac : o >= 0xb80 ? o + 0x5b0 : o; }
+constexpr uintptr_t MG_(uintptr_t o) { return o >= 0x1000 ? o - 0x10 : o >= 0x6e0 ? o - 0x18 : o; }
+#elif !defined(__aarch64__) && (FM27_MAC_BUILD == 2505117 || FM27_MAC_BUILD == 2511875)
 constexpr uintptr_t P_(uintptr_t o) { return o >= 0x1150 ? o + 0x590 : o >= 0xb80 ? o + 0x598 : o; }
 constexpr uintptr_t MG_(uintptr_t o) { return o >= 0x8d0 ? o + 8 : o; }
 #else
@@ -118,6 +126,24 @@ enum : uintptr_t {
     res_roots_end          = 0x120,      // Windows 0x80
     res_filesystem         = 0x160,      // Windows 0xc0
 #endif
+#if FM27_MAC_BUILD == 2531741
+    match_size             = 0x155a0,
+    m_seed                 = 0x18,
+    m_benchmark_flag       = 0x15598,
+    m_score_context        = 0x14ea0,
+    m_teams                = 0x15380,
+    m_clock                = 0x15464,
+    m_tick                 = 0x154ec,
+    m_flags                = 0x15500,
+    m_engine_version       = 0xa2c,
+    m_deadball             = 0x12d70,
+    m_restart_team         = 0x12d50,
+    mg_active_manager      = MG_(0x298),
+    av_attacking           = MG_(0x334a),
+    m_gate_a               = 0x15570,
+    m_gate_b               = 0x1556e,
+    m_gate_c               = 0x15575,
+#else
     match_size             = 0x15590,    // Windows 0x155b0
     m_seed                 = 0x18,       // Windows 0x20; same PCG seeding expression in both deserializers
     m_benchmark_flag       = 0x15588,    // Windows 0x155a0
@@ -134,6 +160,7 @@ enum : uintptr_t {
     m_gate_a               = 0x15560,    // Windows 0x15570
     m_gate_b               = 0x1555e,    // Windows 0x1556e
     m_gate_c               = 0x15565,    // Windows 0x15575
+#endif
     score_result           = 0x18,       // score context -> result object (runtime-checked)
     vslot_score            = 6,          // Windows vtable[5]; Itanium has 2 destructor slots
     vslot_release          = 1,          // Windows vtable[0](p,1) scalar deleting destructor
@@ -144,9 +171,15 @@ enum : uintptr_t {
 // D = data alignment against upstream's Windows dump of the same fixture; V = displacement votes;
 // C = decompiled caller pairs; P = prediction from the block model confirmed in data.
 enum : uintptr_t {
+#if FM27_MAC_BUILD == 2531741
+    t_manager              = 0x648,
+    t_roster               = 0x140,
+    t_count                = 0x745,
+#else
     t_manager              = 0x640,      // 0x630   V(209/260) C
     t_roster               = 0x140,      // 0x138   D(team header +8 from 0x80)
     t_count                = 0x73d,      // 0x72d   V(10/10) D(23,26)
+#endif
     t_adjustment           = 0x129,      // 0x121   D
     p_height               = 0x64,       // 0x6c    D(prefix -8 over 0x4c..0x78)
     p_field2               = 0x6a,       // 0x72 (fields 2..8 consecutive)
@@ -170,7 +203,11 @@ enum : uintptr_t {
     mg_selection           = MG_(0x6e0),      // 0x6e8   selection object: lists, captain (+0x200), routines (+0x208)
     mg_captain_slot        = MG_(0x3521),     // 0x34e5  captain's XI slot after preparation (V 16/16; runtime-checked)
     mg_captain_key         = MG_(0x8e0),      // 0x8e8   D
+#if FM27_MAC_BUILD == 2531741
+    mg_throw_flags         = mg_routines + 0x7c0, // fallback throw flags when routines[9] is empty (fn_throw_preset 0x4eaaaf9)
+#else
     mg_throw_flags         = MG_(0x16d8),     // 0x16f0  D(block -0x18)
+#endif
     mg_oi                  = MG_(0x16e0),     // 0x16f8  D C
     mg_oi_pos_count        = MG_(0x1730),     // 0x1748  D
     mg_oi_pos_rows         = MG_(0x1734),     // 0x174c  D
