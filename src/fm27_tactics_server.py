@@ -43,8 +43,9 @@ ENGINE_DLL_SHA256 = ENGINE_COMPATIBILITY['actual_dll_sha256']
 EXECUTION_EXPERIMENT_DLL = '252ff8fb5b7a4a5a5464db6ba632e309eef9b6e65ffa992ae20575a189e66c6a'
 # x86_64 slices whose record layout was mapped: 27.0 (decompiled pair), 27.0.1 (port/map/exec_locate.py: same builder
 # arguments and stores, sampler reads the same bytes through a new accessor; see port/REPORT.md), 27.2.0+2531741
-# (verified builder +0x1c/+0x1e layout and cross-arch kind 61 / FM27_MAC_EXEC_FIELDS parity).
-EXECUTION_EXPERIMENT_MAC_UUIDS = {'0981AB31-AC3B-3D93-944F-47FE4B59CD9E','94CDDC80-8474-327A-85E0-E4FF95DC6893','523F319A-C8DA-3ECC-AD7F-BCCFAA17FE67'}
+# (verified builder +0x1c/+0x1e layout and cross-arch kind 61 / FM27_MAC_EXEC_FIELDS parity), 27.2.1+2536568 (hotfix:
+# port/map/exec_locate.py re-run 27.2.0 -> 27.2.1, builder and sampler each found by a unique call-site match).
+EXECUTION_EXPERIMENT_MAC_UUIDS = {'0981AB31-AC3B-3D93-944F-47FE4B59CD9E','94CDDC80-8474-327A-85E0-E4FF95DC6893','523F319A-C8DA-3ECC-AD7F-BCCFAA17FE67','0C3C149C-84F0-3E0D-92F7-773921574D79'}
 def mac_execution_supported():
     # Gate: the profile must name a mapped LC_UUID and the user's own game_plugin hash; the host checks the
     # LC_UUID again before applying the experiment.

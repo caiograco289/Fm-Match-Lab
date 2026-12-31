@@ -91,7 +91,7 @@ static unsigned char* priority_list(unsigned char* manager, unsigned id) {
 // (getters 19/20 and group count 15 runtime-checked against the fixture for all 10 types; 13 = set backup, decompiled).
 // Vectors use the engine pool (alloc 0x48511b0, sized free 0x4851620, pool getter 0x48516d0), as the inlined game code.
 static unsigned char* routine_vector(unsigned char* manager, unsigned type) {
-#if FM27_MAC_BUILD == 2531741
+#if FM27_MAC_BUILD == 2531741 || FM27_MAC_BUILD == 2536568
     static const unsigned offsets[] = {0xd08, 0xd38, 0xd98, 0xdc8, 0xd68, 0xd20, 0xd50, 0xdb0, 0xde0, 0xd80};
 #else
     static const unsigned offsets[] = {0xd00, 0xd30, 0xd90, 0xdc0, 0xd60, 0xd18, 0xd48, 0xda8, 0xdd8, 0xd78};
@@ -117,7 +117,7 @@ static void pool_vector_append(unsigned char* vec, const void* item, size_t elem
     }
     memcpy(e, item, elem); e += elem;
 }
-#if FM27_MAC_BUILD == 2531741
+#if FM27_MAC_BUILD == 2531741 || FM27_MAC_BUILD == 2536568
 static size_t routine_size(unsigned type) { return type == 0 || type == 1 || type == 4 ? 0x148 : 0x150; }
 #else
 static size_t routine_size(unsigned type) { return type == 0 || type == 1 || type == 4 || type == 9 ? 0x148 : 0x150; }
@@ -259,7 +259,7 @@ static bool apply_scenario(unsigned char* match) {
         case 46: {
             if (edit.a > 2 || edit.value > 1) return false;
             manager[mg_throw_flags + edit.a] = (unsigned char)edit.value;
-#if FM27_MAC_BUILD == 2531741
+#if FM27_MAC_BUILD == 2531741 || FM27_MAC_BUILD == 2536568
             if (auto vec = routine_vector(manager, 9)) {
                 auto begin = *(unsigned char***)vec, end = *(unsigned char***)(vec + 8);
                 for (auto it = begin; it != end; ++it) if (*it) (*it)[0x148 + edit.a] = (unsigned char)edit.value;
@@ -535,10 +535,14 @@ static bool verify_scenario(unsigned char* match) {
             if (mapped >= 11) return false;
             for (unsigned phase = 0; phase < 2; phase++) {
                 auto input = tactic_cell(manager, phase * 16 + (phase ? mapped : i)); auto actual = player + (phase ? p_cell_oop : p_cell_ip);
-                if (*(uint32_t*)input != *(uint32_t*)actual ||
-                    (*(uint64_t*)(input + cell_role) & 0xfffffffbf91fffffULL) != (*(uint64_t*)(actual + cell_role) & 0xfffffffbf91fffffULL)) {
-                    LOG("{\"event\":\"player_tactic_binding_mismatch\",\"side\":%u,\"player_slot\":%u,\"phase\":%u,\"input_position\":%u,\"actual_position\":%u}",
-                        side, i, phase, *(uint32_t*)input, *(uint32_t*)actual);
+                uint64_t input_role = *(uint64_t*)(input + cell_role), actual_role = *(uint64_t*)(actual + cell_role);
+                uint64_t input_role_masked = input_role & 0xfffffffbf91fffffULL, actual_role_masked = actual_role & 0xfffffffbf91fffffULL;
+                if (*(uint32_t*)input != *(uint32_t*)actual || input_role_masked != actual_role_masked) {
+                    LOG("{\"event\":\"player_tactic_binding_mismatch\",\"side\":%u,\"player_slot\":%u,\"phase\":%u,\"input_position\":%u,\"actual_position\":%u,"
+                        "\"input_role\":%llu,\"actual_role\":%llu,\"input_role_masked\":%llu,\"actual_role_masked\":%llu}",
+                        side, i, phase, *(uint32_t*)input, *(uint32_t*)actual,
+                        (unsigned long long)input_role, (unsigned long long)actual_role,
+                        (unsigned long long)input_role_masked, (unsigned long long)actual_role_masked);
                     return false;
                 }
                 auto src = instruction_entry(input, false), dst = instruction_entry(actual, false);
