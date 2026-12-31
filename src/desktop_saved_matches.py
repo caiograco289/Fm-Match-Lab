@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 
 NAME = re.compile(r'^(?P<home>.+)_v_(?P<away>.+)_(?P<seed>\d+)_VER_fm\.pkm$')
-GAME_VERSIONS = {0x1b000000: '27.0', 0x1b000100: '27.0.1'}
+GAME_VERSIONS = {0x1b000000: '27.0', 0x1b000100: '27.0.1', 0x1b010000: '27.1', 0x1b010001: '27.1.1', 0x1b020001: '27.2'}
 KEY = re.compile(r'^saved:[0-9a-f]{16}$')
 
 

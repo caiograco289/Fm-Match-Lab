@@ -5,7 +5,7 @@ install and drives the original match engine headlessly. Technical details, evid
 
 ## Requirements
 
-- macOS on Apple Silicon or Intel. On build 27.0.1 (2503222) the host is built natively for Apple Silicon (arm64,
+- macOS on Apple Silicon or Intel. On builds 27.0.1 (2503222) and 27.2.0 (2531741) the host is built natively for Apple Silicon (arm64,
   about 1.3x faster than under Rosetta, identical results); on the older builds, or with
   `scripts/build_native_mac.py --arch x86_64`, it is an x86_64 binary that runs under Rosetta 2 on Apple Silicon.
 - FM27 installed through Steam, one of the mapped builds. The host refuses any other: it checks the x86_64 slice's
@@ -18,6 +18,8 @@ install and drives the original match engine headlessly. Technical details, evid
   | 27.0.1+2503222 (12 November hotfix) | `DD0EE157-4C9C-31A7-81DD-0D1122E62FC7` | 0x1b000100 |
   | 27.1.0+2505117 (18 November update) | `864625AF-9AA9-3254-8EC5-47E9D486132A` | 0x1b010000 |
   | 27.1.1+2511875 (24 November hotfix) | `D1D81C1A-44AD-3342-B6D4-B8DDF2EA6B61` | 0x1b010001 |
+  | 27.2.0+2531741 | `523F319A-C8DA-3ECC-AD7F-BCCFAA17FE67` | 0x1b020001 |
+  | 27.2.1+2536568 | `0C3C149C-84F0-3E0D-92F7-773921574D79` | 0x1b020001 |
 
   27.1.0 moved most functions and grew two records the host reads (the player record and the manager record);
   `port/map/offset_carry.py` carried the field offsets, and the host applies them for that build (x86_64 for now).
@@ -26,6 +28,20 @@ install and drives the original match engine headlessly. Technical details, evid
   build replay identically on it. On a build not in this table, `scripts/setup.py` stops with "Unsupported FM27
   build" and the app runs nothing. If FM27 updates after the set-up, the app says so and asks you to run the set-up
   again.
+  27.2.1+2536568 is a hotfix on 27.2.0; `port/map/update_rvas.py` re-derived every function and data address the
+  host uses (74 entries, none unresolved), and `port/map/exec_locate.py` relocated the tactical-execution builder
+  and sampler by their call sites. Unlike every earlier hotfix in this table, the player record moved again: 
+  `port/map/offset_carry.py`, run on every resolved `P_()` field address (27.2.0 -> 27.2.1), found a uniform extra
+  -0x20 below both thresholds (e.g. `p_cell_ip` 0x1288 -> 0x1268 1064/1065, `p_cell_oop` 0x1360 -> 0x1340 1110/1111,
+  `p_slot` 0x23d3 -> 0x23b3 1049/1049); `P_()` for 2536568 carries that correction. The manager record and every
+  plain (non-`P_`/`MG_`) match-struct and scenario-plan field (`m_*`, `t_manager`/`t_roster`/`t_count`, the
+  `mg_routines` set-piece ternary) voted unchanged, same as 27.0.1 -> 27.1.1. This was found from a reported
+  `player_tactic_binding_mismatch` (position matched by chance at the wrong, `-0x20`-off address; the role field
+  12 bytes further in did not) — a reminder that a build flagged "hotfix" in Steam's version string is not a
+  guarantee the record layout didn't move; treat a build's layout as confirmed only once a saved match replays
+  cleanly, not from its version number. Only the x86_64 slice has been mapped; on Apple Silicon this build runs
+  under Rosetta (about 1.3x slower than a
+  native arm64 host, same results) until an arm64 mapping is added.
 - Steam running and logged in.
 - Python 3.12 and the Xcode command line tools (`clang++`, `codesign`).
 - At least one match saved by FM27 (instant result is fine): the set-up uses your newest as the sample match.
@@ -192,4 +208,3 @@ generic names. Run `.venv/bin/python -m unittest discover tests` before every co
 `scripts/public_snapshot.py` prepares a public copy in a separate repository: it copies the tracked files, commits
 them under an anonymous identity with UTC times, and runs the tests with `FM27_PUBLISH_CHECK=1` (which also checks
 every commit's author and time zone). It never pushes.
-
